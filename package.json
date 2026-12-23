@@ -21,7 +21,7 @@
     "test:harness": "node scripts/runtime-harness.mjs"
   },
   "dependencies": {
-    "hono": "^4.13.13"
+    "hono": "^4.13.27"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.14",
