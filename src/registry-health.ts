@@ -387,8 +387,10 @@ export async function runScheduledSweep(
         const prev = (await kv.get<TokenOverrides>(OVERRIDES_KV_KEY, "json")) ?? {};
         const pruned: string[] = [];
         for (const code of Object.keys(prev)) {
-          const baked = getPark(code)?.recipientToken?.toUpperCase();
-          if (okCodes.has(code) && baked && baked === prev[code]?.to?.toUpperCase()) {
+          // Whatever token the override points at: if the park publishes the
+          // baked one, a different override is a former mailbox, and reports
+          // must not keep going there.
+          if (okCodes.has(code)) {
             delete prev[code];
             pruned.push(code);
           }

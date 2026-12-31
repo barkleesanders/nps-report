@@ -306,6 +306,17 @@ describe("runScheduledSweep prunes redundant overrides", () => {
     expect(read(OVERRIDES_KV_KEY)).toEqual({});
   });
 
+  it("drops an override that points at a different token than the one the park publishes", async () => {
+    // Healed to X, then the park moved to (or back to) the baked-in token.
+    const { kv, read } = fakeKv({
+      [OVERRIDES_KV_KEY]: {
+        goga: { code: "goga", from: "OLD", to: "A".repeat(40), candidates: 1, healedAt: "x" },
+      },
+    });
+    await runScheduledSweep(kv, allHealthy);
+    expect(read(OVERRIDES_KV_KEY)).toEqual({});
+  });
+
   // THE control: pruning on anything other than a CONFIRMED ok would mean one
   // bad-network week silently drops a live override and reverts those parks to
   // a stale mailbox.
